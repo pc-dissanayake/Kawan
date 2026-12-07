@@ -1,0 +1,1337 @@
+{
+  "version": "2.0",
+  "viewBox": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "coreStateMap": {
+    "idle": "idle_breathe",
+    "hover": "greet",
+    "drag": "drag_loop",
+    "noticed": "peek",
+    "thinking": "thinking_loop",
+    "confirm": "awaiting_confirmation",
+    "success": "success",
+    "error": "error",
+    "listening": "listening",
+    "speaking": "speaking",
+    "sleep": "sleep_loop"
+  },
+  "assets": [
+    {
+      "id": "idle_breathe",
+      "category": "natural",
+      "svg": "svg/idle_breathe.svg",
+      "png": "png/idle_breathe.png",
+      "pose": {},
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "idle_float",
+      "category": "natural",
+      "svg": "svg/idle_float.svg",
+      "png": "png/idle_float.png",
+      "pose": {
+        "y": -8
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "blink_single",
+      "category": "natural",
+      "svg": "svg/blink_single.svg",
+      "png": "png/blink_single.png",
+      "pose": {
+        "blink": 0.08
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "blink_double",
+      "category": "natural",
+      "svg": "svg/blink_double.svg",
+      "png": "png/blink_double.png",
+      "pose": {
+        "blink": 0.18,
+        "head": -2
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "ear_flick_left",
+      "category": "natural",
+      "svg": "svg/ear_flick_left.svg",
+      "png": "png/ear_flick_left.png",
+      "pose": {
+        "earL": -15
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "ear_flick_right",
+      "category": "natural",
+      "svg": "svg/ear_flick_right.svg",
+      "png": "png/ear_flick_right.png",
+      "pose": {
+        "earR": -15
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "ear_flap",
+      "category": "natural",
+      "svg": "svg/ear_flap.svg",
+      "png": "png/ear_flap.png",
+      "pose": {
+        "earL": -12,
+        "earR": -12
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "trunk_sway",
+      "category": "natural",
+      "svg": "svg/trunk_sway.svg",
+      "png": "png/trunk_sway.png",
+      "pose": {
+        "trunk": "sway_l"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "trunk_curl",
+      "category": "natural",
+      "svg": "svg/trunk_curl.svg",
+      "png": "png/trunk_curl.png",
+      "pose": {
+        "trunk": "curl"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "trunk_uncurl",
+      "category": "natural",
+      "svg": "svg/trunk_uncurl.svg",
+      "png": "png/trunk_uncurl.png",
+      "pose": {
+        "trunk": "short"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "weight_shift",
+      "category": "natural",
+      "svg": "svg/weight_shift.svg",
+      "png": "png/weight_shift.png",
+      "pose": {
+        "body": -3,
+        "foot": 2
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "tail_sway",
+      "category": "natural",
+      "svg": "svg/tail_sway.svg",
+      "png": "png/tail_sway.png",
+      "pose": {
+        "tail": -24
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "look_left",
+      "category": "natural",
+      "svg": "svg/look_left.svg",
+      "png": "png/look_left.png",
+      "pose": {
+        "gx": -5,
+        "head": -4,
+        "trunk": "sway_l"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "look_right",
+      "category": "natural",
+      "svg": "svg/look_right.svg",
+      "png": "png/look_right.png",
+      "pose": {
+        "gx": 5,
+        "head": 4,
+        "trunk": "sway_r"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "look_up",
+      "category": "natural",
+      "svg": "svg/look_up.svg",
+      "png": "png/look_up.png",
+      "pose": {
+        "gy": -4,
+        "head": -2,
+        "trunk": "short"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "look_down",
+      "category": "natural",
+      "svg": "svg/look_down.svg",
+      "png": "png/look_down.png",
+      "pose": {
+        "gy": 4,
+        "head": 2,
+        "trunk": "stretch"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "head_tilt",
+      "category": "natural",
+      "svg": "svg/head_tilt.svg",
+      "png": "png/head_tilt.png",
+      "pose": {
+        "head": -9,
+        "mood": "curious"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "head_nod",
+      "category": "natural",
+      "svg": "svg/head_nod.svg",
+      "png": "png/head_nod.png",
+      "pose": {
+        "head": 2,
+        "y": 7,
+        "blink": 0.8
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "greet",
+      "category": "social",
+      "svg": "svg/greet.svg",
+      "png": "png/greet.png",
+      "pose": {
+        "trunk": "curl",
+        "mood": "happy",
+        "earL": -7,
+        "earR": -7
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "happy",
+      "category": "social",
+      "svg": "svg/happy.svg",
+      "png": "png/happy.png",
+      "pose": {
+        "mood": "happy",
+        "blink": 0.72,
+        "trunk": "curl_l",
+        "spark": true
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "curious",
+      "category": "social",
+      "svg": "svg/curious.svg",
+      "png": "png/curious.png",
+      "pose": {
+        "head": -8,
+        "mood": "curious",
+        "trunk": "short",
+        "gx": -3
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "confused",
+      "category": "social",
+      "svg": "svg/confused.svg",
+      "png": "png/confused.png",
+      "pose": {
+        "head": 8,
+        "mood": "curious",
+        "earL": 12,
+        "gx": -3
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "concerned",
+      "category": "social",
+      "svg": "svg/concerned.svg",
+      "png": "png/concerned.png",
+      "pose": {
+        "mood": "concern",
+        "earL": 10,
+        "earR": 10,
+        "trunk": "sway_l"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "proud",
+      "category": "social",
+      "svg": "svg/proud.svg",
+      "png": "png/proud.png",
+      "pose": {
+        "mood": "proud",
+        "trunk": "up",
+        "spark": true,
+        "y": -5
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "apologetic",
+      "category": "social",
+      "svg": "svg/apologetic.svg",
+      "png": "png/apologetic.png",
+      "pose": {
+        "mood": "sad",
+        "head": 6,
+        "gy": 4,
+        "earL": 8,
+        "earR": 8
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "reassuring",
+      "category": "social",
+      "svg": "svg/reassuring.svg",
+      "png": "png/reassuring.png",
+      "pose": {
+        "mood": "happy",
+        "head": -4,
+        "trunk": "short",
+        "blink": 0.8
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "surprised",
+      "category": "social",
+      "svg": "svg/surprised.svg",
+      "png": "png/surprised.png",
+      "pose": {
+        "mood": "surprise",
+        "blink": 1.22,
+        "earL": -15,
+        "earR": -15,
+        "trunk": "short"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "farewell",
+      "category": "social",
+      "svg": "svg/farewell.svg",
+      "png": "png/farewell.png",
+      "pose": {
+        "trunk": "up_l",
+        "mood": "happy",
+        "head": -3
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "sleep_enter",
+      "category": "social",
+      "svg": "svg/sleep_enter.svg",
+      "png": "png/sleep_enter.png",
+      "pose": {
+        "blink": 0.38,
+        "head": 3,
+        "trunk": "sway_r"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "sleep_loop",
+      "category": "social",
+      "svg": "svg/sleep_loop.svg",
+      "png": "png/sleep_loop.png",
+      "pose": {
+        "blink": 0.06,
+        "head": 5,
+        "earL": 8,
+        "earR": 8,
+        "trunk": "sway_r"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "wake_up",
+      "category": "social",
+      "svg": "svg/wake_up.svg",
+      "png": "png/wake_up.png",
+      "pose": {
+        "blink": 0.9,
+        "trunk": "stretch",
+        "earL": -7,
+        "earR": -7,
+        "y": -3
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "thinking_start",
+      "category": "agent",
+      "svg": "svg/thinking_start.svg",
+      "png": "png/thinking_start.png",
+      "pose": {
+        "mood": "curious",
+        "head": -4,
+        "trunk": "short",
+        "aura": "teal"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "thinking_loop",
+      "category": "agent",
+      "svg": "svg/thinking_loop.svg",
+      "png": "png/thinking_loop.png",
+      "pose": {
+        "mood": "curious",
+        "trunk": "sway_r",
+        "aura": "teal",
+        "gy": -2
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "reading_context",
+      "category": "agent",
+      "svg": "svg/reading_context.svg",
+      "png": "png/reading_context.png",
+      "pose": {
+        "gy": 4,
+        "head": 3,
+        "trunk": "stretch",
+        "aura": "teal"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "vision_scan",
+      "category": "agent",
+      "svg": "svg/vision_scan.svg",
+      "png": "png/vision_scan.png",
+      "pose": {
+        "gx": 5,
+        "head": 4,
+        "trunk": "right",
+        "aura": "blue"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "researching",
+      "category": "agent",
+      "svg": "svg/researching.svg",
+      "png": "png/researching.png",
+      "pose": {
+        "gx": -4,
+        "head": -5,
+        "mood": "curious",
+        "aura": "blue"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "planning",
+      "category": "agent",
+      "svg": "svg/planning.svg",
+      "png": "png/planning.png",
+      "pose": {
+        "gy": -4,
+        "trunk": "curl_l",
+        "head": -4,
+        "aura": "teal"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "generating",
+      "category": "agent",
+      "svg": "svg/generating.svg",
+      "png": "png/generating.png",
+      "pose": {
+        "trunk": "up",
+        "aura": "teal",
+        "spark": true
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "listening",
+      "category": "agent",
+      "svg": "svg/listening.svg",
+      "png": "png/listening.png",
+      "pose": {
+        "earL": -14,
+        "earR": -14,
+        "mood": "curious",
+        "aura": "blue",
+        "head": -2
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "speaking",
+      "category": "agent",
+      "svg": "svg/speaking.svg",
+      "png": "png/speaking.png",
+      "pose": {
+        "jaw": 8,
+        "trunk": "short",
+        "aura": "blue",
+        "head": 1
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "awaiting_confirmation",
+      "category": "agent",
+      "svg": "svg/awaiting_confirmation.svg",
+      "png": "png/awaiting_confirmation.png",
+      "pose": {
+        "head": -7,
+        "mood": "curious",
+        "trunk": "curl",
+        "aura": "teal"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "executing",
+      "category": "agent",
+      "svg": "svg/executing.svg",
+      "png": "png/executing.png",
+      "pose": {
+        "trunk": "point_up",
+        "aura": "teal",
+        "gx": 5
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "success",
+      "category": "agent",
+      "svg": "svg/success.svg",
+      "png": "png/success.png",
+      "pose": {
+        "trunk": "up",
+        "mood": "happy",
+        "spark": true,
+        "aura": "teal",
+        "earL": -8,
+        "earR": -8
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "warning",
+      "category": "agent",
+      "svg": "svg/warning.svg",
+      "png": "png/warning.png",
+      "pose": {
+        "mood": "concern",
+        "aura": "amber",
+        "trunk": "short",
+        "head": -3
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "error",
+      "category": "agent",
+      "svg": "svg/error.svg",
+      "png": "png/error.png",
+      "pose": {
+        "mood": "error",
+        "aura": "red",
+        "head": 7,
+        "earL": 9,
+        "earR": 9,
+        "trunk": "sway_l"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "retrying",
+      "category": "agent",
+      "svg": "svg/retrying.svg",
+      "png": "png/retrying.png",
+      "pose": {
+        "trunk": "curl_l",
+        "aura": "amber",
+        "head": -3
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "offline",
+      "category": "agent",
+      "svg": "svg/offline.svg",
+      "png": "png/offline.png",
+      "pose": {
+        "mood": "sad",
+        "aura": "gray",
+        "opacity": 0.8,
+        "blink": 0.7
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "cancelled",
+      "category": "agent",
+      "svg": "svg/cancelled.svg",
+      "png": "png/cancelled.png",
+      "pose": {
+        "aura": "gray",
+        "trunk": "sway_l",
+        "head": 3
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "pointer_follow",
+      "category": "studio",
+      "svg": "svg/pointer_follow.svg",
+      "png": "png/pointer_follow.png",
+      "pose": {
+        "gx": 5,
+        "gy": -3,
+        "head": 3
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "object_focus",
+      "category": "studio",
+      "svg": "svg/object_focus.svg",
+      "png": "png/object_focus.png",
+      "pose": {
+        "gx": -4,
+        "gy": 3,
+        "head": -4,
+        "mood": "curious"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "trunk_point",
+      "category": "studio",
+      "svg": "svg/trunk_point.svg",
+      "png": "png/trunk_point.png",
+      "pose": {
+        "trunk": "right",
+        "gx": 5,
+        "head": 4
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "drag_start",
+      "category": "studio",
+      "svg": "svg/drag_start.svg",
+      "png": "png/drag_start.png",
+      "pose": {
+        "body": -6,
+        "earL": 11,
+        "earR": 11,
+        "y": -10
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "drag_loop",
+      "category": "studio",
+      "svg": "svg/drag_loop.svg",
+      "png": "png/drag_loop.png",
+      "pose": {
+        "body": -8,
+        "earL": 14,
+        "earR": 14,
+        "trunk": "sway_r",
+        "y": -14
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "drag_release",
+      "category": "studio",
+      "svg": "svg/drag_release.svg",
+      "png": "png/drag_release.png",
+      "pose": {
+        "body": 3,
+        "y": -4,
+        "trunk": "sway_l"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "dock_left",
+      "category": "studio",
+      "svg": "svg/dock_left.svg",
+      "png": "png/dock_left.png",
+      "pose": {
+        "body": -4,
+        "gx": -5,
+        "trunk": "left",
+        "x": -8
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "dock_right",
+      "category": "studio",
+      "svg": "svg/dock_right.svg",
+      "png": "png/dock_right.png",
+      "pose": {
+        "body": 4,
+        "gx": 5,
+        "trunk": "right",
+        "x": 8
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "panel_open",
+      "category": "studio",
+      "svg": "svg/panel_open.svg",
+      "png": "png/panel_open.png",
+      "pose": {
+        "trunk": "curl",
+        "mood": "happy",
+        "earL": -8,
+        "earR": -8,
+        "y": -4
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "panel_close",
+      "category": "studio",
+      "svg": "svg/panel_close.svg",
+      "png": "png/panel_close.png",
+      "pose": {
+        "trunk": "short",
+        "blink": 0.7,
+        "head": 3
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "peek",
+      "category": "studio",
+      "svg": "svg/peek.svg",
+      "png": "png/peek.png",
+      "pose": {
+        "head": -10,
+        "gx": -4,
+        "mood": "curious",
+        "spark": true
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "walk",
+      "category": "studio",
+      "svg": "svg/walk.svg",
+      "png": "png/walk.png",
+      "pose": {
+        "foot": 13,
+        "body": -3,
+        "tail": 18,
+        "trunk": "sway_r"
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "jump_attention",
+      "category": "studio",
+      "svg": "svg/jump_attention.svg",
+      "png": "png/jump_attention.png",
+      "pose": {
+        "y": -19,
+        "trunk": "up_l",
+        "mood": "happy",
+        "spark": true,
+        "earL": -12,
+        "earR": -12
+      },
+      "type": "static-key-pose",
+      "size": [
+        768,
+        768
+      ]
+    }
+  ],
+  "trunkCenterlines": {
+    "rest": [
+      [
+        256,
+        217
+      ],
+      [
+        246,
+        290
+      ],
+      [
+        249,
+        353
+      ],
+      [
+        258,
+        397
+      ]
+    ],
+    "curl": [
+      [
+        256,
+        217
+      ],
+      [
+        245,
+        322
+      ],
+      [
+        347,
+        380
+      ],
+      [
+        324,
+        280
+      ]
+    ],
+    "curl_l": [
+      [
+        256,
+        217
+      ],
+      [
+        266,
+        322
+      ],
+      [
+        165,
+        380
+      ],
+      [
+        188,
+        280
+      ]
+    ],
+    "left": [
+      [
+        256,
+        217
+      ],
+      [
+        255,
+        280
+      ],
+      [
+        202,
+        328
+      ],
+      [
+        151,
+        308
+      ]
+    ],
+    "right": [
+      [
+        256,
+        217
+      ],
+      [
+        257,
+        280
+      ],
+      [
+        310,
+        328
+      ],
+      [
+        361,
+        308
+      ]
+    ],
+    "up": [
+      [
+        256,
+        217
+      ],
+      [
+        240,
+        329
+      ],
+      [
+        358,
+        336
+      ],
+      [
+        351,
+        210
+      ]
+    ],
+    "up_l": [
+      [
+        256,
+        217
+      ],
+      [
+        272,
+        329
+      ],
+      [
+        154,
+        336
+      ],
+      [
+        161,
+        210
+      ]
+    ],
+    "stretch": [
+      [
+        256,
+        217
+      ],
+      [
+        249,
+        285
+      ],
+      [
+        268,
+        357
+      ],
+      [
+        265,
+        414
+      ]
+    ],
+    "sway_l": [
+      [
+        256,
+        217
+      ],
+      [
+        258,
+        284
+      ],
+      [
+        226,
+        353
+      ],
+      [
+        216,
+        391
+      ]
+    ],
+    "sway_r": [
+      [
+        256,
+        217
+      ],
+      [
+        254,
+        284
+      ],
+      [
+        286,
+        353
+      ],
+      [
+        296,
+        391
+      ]
+    ],
+    "short": [
+      [
+        256,
+        217
+      ],
+      [
+        248,
+        270
+      ],
+      [
+        270,
+        326
+      ],
+      [
+        260,
+        355
+      ]
+    ],
+    "point_up": [
+      [
+        256,
+        217
+      ],
+      [
+        240,
+        310
+      ],
+      [
+        373,
+        310
+      ],
+      [
+        386,
+        173
+      ]
+    ],
+    "point_down": [
+      [
+        256,
+        217
+      ],
+      [
+        269,
+        285
+      ],
+      [
+        310,
+        348
+      ],
+      [
+        338,
+        421
+      ]
+    ]
+  },
+  "animations": [
+    {
+      "state": "idle",
+      "path": "animations/idle.webp",
+      "frames": 18,
+      "durationMs": 2340,
+      "loop": true
+    },
+    {
+      "state": "hover",
+      "path": "animations/hover.webp",
+      "frames": 18,
+      "durationMs": 1620,
+      "loop": true
+    },
+    {
+      "state": "drag",
+      "path": "animations/drag.webp",
+      "frames": 18,
+      "durationMs": 1620,
+      "loop": true
+    },
+    {
+      "state": "noticed",
+      "path": "animations/noticed.webp",
+      "frames": 18,
+      "durationMs": 1620,
+      "loop": true
+    },
+    {
+      "state": "thinking",
+      "path": "animations/thinking.webp",
+      "frames": 18,
+      "durationMs": 1620,
+      "loop": true
+    },
+    {
+      "state": "confirm",
+      "path": "animations/confirm.webp",
+      "frames": 18,
+      "durationMs": 1620,
+      "loop": true
+    },
+    {
+      "state": "success",
+      "path": "animations/success.webp",
+      "frames": 18,
+      "durationMs": 1620,
+      "loop": true
+    },
+    {
+      "state": "error",
+      "path": "animations/error.webp",
+      "frames": 18,
+      "durationMs": 1620,
+      "loop": true
+    },
+    {
+      "state": "listening",
+      "path": "animations/listening.webp",
+      "frames": 18,
+      "durationMs": 1620,
+      "loop": true
+    },
+    {
+      "state": "speaking",
+      "path": "animations/speaking.webp",
+      "frames": 18,
+      "durationMs": 1620,
+      "loop": true
+    },
+    {
+      "state": "sleep",
+      "path": "animations/sleep.webp",
+      "frames": 18,
+      "durationMs": 2340,
+      "loop": true
+    }
+  ]
+}

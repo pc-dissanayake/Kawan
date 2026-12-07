@@ -14,3 +14,7 @@ Original vector artwork for a AI Chatbot Agent inspired by a Sri Lankan tusker K
 - `manifest.json`: Pose names, categories, file paths, pose parameters, core-state aliases, and trunk centerlines.
 - `generate_assets.py`: Editable generator script for the master and 61 key poses.
 
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
